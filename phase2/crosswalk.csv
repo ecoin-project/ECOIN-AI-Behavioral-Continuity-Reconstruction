@@ -1,0 +1,25 @@
+ecoin,name,legacy_id,evidence
+C01,Selective Attention,trm_4a3fd79d0b043,label_only
+C02,Episodic Memory,trm_4a3fd79d0a1f4,label_only
+C03,Semantic Memory,trm_4a3fd79d0b083,label_only
+C04,Source Monitoring,trm_4a3fd79d0b19b,label_only
+C05,Emotion Recognition,trm_4a3fd79d0b665,label_only
+C06,Empathy,trm_4a3fd79d0b67d,label_only
+C07,Emotion Regulation,trm_51a690a7492eb,label_only
+C08,Humor,trm_4a3fd79d0a4ed,label_only
+C09,Social Inference,trm_5595be14a57c5,label_only
+C10,Causal Inference,trm_4a3fd79d09c5b,label_only
+C11,Pragmatic Inference,trm_4a3fd79d0ad12,label_only
+C12,Decision Making,trm_4a3fd79d0a038,label_only
+C13,Goal Maintenance,trm_4a3fd79d0a431,label_only
+C14,Error Detection,trm_4a3fd79d0a20c,label_only
+C15,Task Switching,trm_4a3fd79d0b613,label_only
+C16,Response Selection,trm_4a3fd79d0af71,label_only
+C17,未定義,,reserved
+C18,未定義,,reserved
+C19,未定義,,reserved
+C20,未定義,,reserved
+,response inhibition,trm_4a3fd79d0af66,unassigned
+,confidence judgment,trm_55ef153d47bc0,unassigned
+,metacognition,trm_4a3fd79d0a920,unassigned
+,performance monitoring,trm_4a3fd79d0ac30,unassigned
