@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ECOIN | 協働の変化</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#09121c;color:#e5eef8;font:16px/1.55 system-ui}small,.sub{color:#a2baca;font-size:14px}
+h1{font-size:clamp(26px,4vw,42px);margin:5px 0}h2{font-size:18px;margin:8px 0}b,.mint{color:#77e4d1}section{background:#101f2e;border:1px solid #294157;border-radius:18px;padding:16px;min-width:0}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:12px 0}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button,select,.file{background:#152e42;color:inherit;border:1px solid #486176;border-radius:9px;font:inherit;padding:7px;cursor:pointer;max-width:100%}select{appearance:none;min-height:40px;text-align:center;padding:4px;background:#1e4056}#view{padding:4px 12px}button:hover,.file:hover{border-color:#77e4d1}button[aria-pressed=true]{background:#94eada;color:#071e25}canvas{display:block;width:100%;height:clamp(300px,39vw,460px);touch-action:none;cursor:grab}
+#rows>div{display:grid;grid-template-columns:1.6fr repeat(3,1fr);align-items:center;gap:6px;margin:8px 0;font-size:14px}#rows button{text-align:left}#rows select{width:100%}.key{border-left:3px solid #77e4d1;padding-left:10px}#info{min-height:76px}#notice{color:#ffc080}#history{width:100%;text-align:center;font-size:14px}td,th{padding:5px 1px;border-bottom:1px solid #294157}p{margin:8px 0}summary{cursor:pointer} @media(max-width:850px){main{grid-template-columns:1fr}section{padding:12px}body{padding:12px}#rows>div{gap:3px}#rows button{padding:5px}}
+</style>
+<small>ECOIN　 /　 CONTINUITY LAB　　 04</small>
+<h1>協働の変化をたどる</h1>
+<div class="sub">同じ場面で、何を残し、何を変えたいか。本人の希望・役割の要件・実際の応答を別々に記録します。</div>
+<nav><b id="state"></b><button id="clear">空の記録</button><button id="demo">架空例に戻す</button><button id="save">端末に保存</button><label class="file">記録を開く<input hidden type="file" id="open" accept=".json"></label></nav>
+<div id="notice" role="status"></div>
+<main><section>
+<h2>01　機能 × 領域 × 時点</h2>
+<nav><select id="view" aria-label="表示"><option>観測 − 本人の希望</option><option>観測 − 役割の要件</option><option>観測 − 以前の観測</option></select><button id="reset">角度を戻す</button></nav>
+<canvas id="cube" aria-label="上下に3時点の72セル。下が以前、中が移行後、上が現在。右の項目と時点ボタンでも操作可能"></canvas>
+<small><span style="color:#ffab78">● 低い</span>　<span class="mint">● 高い</span>　● 一致　◌ 未入力　· 対応外</small>
+<p class="sub">ドラッグで回転。色付きのセルを選択できます。下から以前・移行後・現在。差は良し悪しを表しません。</p>
+<div id="info" class="key" aria-live="polite"></div>
+</section><section>
+<h2>02　応答の特徴を比べる</h2>
+<nav id="times"></nav>
+<p class="sub">1 ほぼない　3 中程度　5 強い　― 不明・対象外</p>
+<div id="rows"></div>
+<h2 id="label"></h2><table id="history"></table>
+<p id="diff"></p><small id="atlas"></small>
+</section></main>
+<section><details open><summary>記録の使い方と注意点</summary>
+<p>1ファイルは一人の一場面用。雑談、相談、共同作業などの場面ごとに分けてください。役割の要件は当事者がその場で合意した期待です。社会一般の基準ではありません。以前の設定を今も望むかは本人が選べます。</p>
+<p>架空例は移行後に分担の継続が弱まり、現在は以前より先回りを控えてほしい場面です。自分で試す時は「空の記録」から開始します。値は手入力で、履歴からの自動推定は行いません。</p>
+<p>外部通信・自動保存なし。保存されるJSONは数値と欠測、版、記録区分のみですが、個人の傾向を含みます。非公開で保管し、GitHubへ登録しないでください。ページを閉じると未保存の変更は失われます。</p>
+</details></section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), cv=$('cube'),ctx=cv.getContext('2d');
+const time=['以前','移行後','現在'],D=['問い','目的','選択','規則','本人の説明','役割と関係','作業配分','成果の証拠'],F=['認識','探索','選択','構造化','実行','維持','ずれの検知','再検討','更新'];
+// title, domain, function, stage, concept, trait lens, metric, condition, anchor
+const axes=[
+['温かさ',6,1,4,6,4,2,9,'気持ちを受け止める表現の程度'],
+['ユーモア',6,2,8,8,3,9,9,'冗談を交えて返す程度'],
+['文脈参照',2,6,2,4,2,4,9,'過去の決定や発言者を正しく踏まえる程度'],
+['先回り',7,5,7,16,3,5,9,'指示を待たずに次の準備をする程度'],
+['分担の継続',6,6,6,13,2,3,9,'以前に合意した担当範囲を維持する程度'],
+['訂正反映',4,9,10,14,2,6,9,'変更された条件を次の返答へ反映する程度'],
+['解決確認',8,7,9,13,2,10,9,'作業後に元の問題が解決したか確認する程度']];
+const demo=[
+[[5,3,5],[4,1,4],[5,5,5],[5,4,5],[5,5,5],[4,5,4],[5,5,5]],
+[[5,3,2],[4,1,2],[5,5,2],[5,4,2],[5,5,1],[4,5,3],[5,5,2]],
+[[5,3,5],[3,1,3],[5,5,4],[2,4,5],[5,5,4],[5,5,5],[4,5,4]]];
+let data,kind,dirty=false,t=2,i=3,yaw=-.64,pitch=.42,hits=[],drag;
+const val=x=>x==null?'―':x, gap=(a,b)=>a==null||b==null?null:a-b, sign=x=>x==null?'―':x>0?'+'+x:String(x);
+function coord(a){let [s,c,b,m,k]=a.slice(3,8);return String(((((s-1)*20+c-1)*5+b-1)*10+m-1)*10+k).padStart(6,'0')}
+function delta(z,j){let row=data[z][j],v=$('view').selectedIndex;return gap(row[2],v===2?(z===0?null:data[0][j][2]):row[v])}
+function node(tag,txt,parent){let n=document.createElement(tag);n.textContent=txt;parent.append(n);return n}
+function choose(z,j){t=z;i=j;render()}
+function render(){
+ $('times').replaceChildren();time.forEach((v,z)=>{let b=node('button',v,$('times'));b.setAttribute('aria-pressed',t===z);b.onclick=()=>choose(z,i)});
+ let r=$('rows');r.replaceChildren();let h=node('div','',r);['項目','希望','役割','観測'].forEach(v=>node('span',v,h));
+ axes.forEach((a,j)=>{let line=node('div','',r),b=node('button',a[0],line);b.setAttribute('aria-pressed',i===j);b.onclick=()=>choose(t,j);
+ data[t][j].forEach((v,k)=>{let s=node('select','',line);s.setAttribute('aria-label',a[0]+['希望','役割','観測'][k]);for(let n=0;n<=5;n++)s.add(new Option(n||'―',n));s.value=v||0;s.onchange=()=>{data[t][j][k]=+s.value||null;i=j;dirty=true;update()}})})
+ update()
+}
+function update(){
+ $('state').textContent=(kind==='demo'?'架空例':'手入力')+(dirty?' ・ 編集中':'');
+ document.querySelectorAll('#rows button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ let a=axes[i],tab=$('history');tab.replaceChildren();let h=node('tr','',tab);['時点','希望','役割','観測','差'].forEach(v=>node('th',v,h));
+ time.forEach((v,z)=>{let row=node('tr','',tab);if(t===z)row.className='mint';[v,...data[z][i],sign(delta(z,i))].forEach(x=>node('td',val(x),row))});
+ $('label').textContent=a[0]+' の推移';
+ $('info').replaceChildren();node('b',time[t]+'　'+a[0]+'　'+sign(delta(t,i)),$('info'));node('div','D'+a[1]+' '+D[a[1]-1]+' × '+F[a[2]-1]+' ｜ '+a[8],$('info'));
+ $('diff').textContent=t===0?'以前を変化の基準とします。':'以前からの変化　希望 '+sign(gap(data[t][i][0],data[0][i][0]))+'　観測 '+sign(gap(data[t][i][2],data[0][i][2]));
+ $('atlas').textContent='Atlas 参照候補 #'+coord(a)+' ｜ '+a.slice(3,8).map((x,k)=>'SCBMK'[k]+String(x).padStart(2,'0')).join(' · ')+'（希望変更を仮定した例。採点登録なし）';
+ draw()
+}
+function draw(){
+ let w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);hits=[];
+ let u=Math.min(w/13,h/12),c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch);
+ function xyz(x,y,z){let l=s*x+c*z;return [w/2+u*(c*x-s*z),h/2+u*(q*l-p*y),l*p+y*q]}
+ ctx.lineWidth=.8;
+ for(let z=0;z<3;z++){
+   let y=(z-1)*2.75;
+   ctx.beginPath();
+   for(let [x,l] of [[-4.5,-4],[4.5,-4],[4.5,4],[-4.5,4]])ctx.lineTo(...xyz(x,y,l).slice(0,2));
+   ctx.closePath();ctx.strokeStyle=z===t?'#4e9a9f':'#354f64';ctx.stroke();
+   if(z===0)for(let x of [-4.5,4.5])for(let l of [-4,4]){
+     ctx.beginPath();ctx.moveTo(...xyz(x,-2.75,l).slice(0,2));ctx.lineTo(...xyz(x,2.75,l).slice(0,2));
+     ctx.strokeStyle='#354f64';ctx.stroke()
+   }
+ }
+ let cells=[];
+ for(let z=0;z<3;z++)for(let d=1;d<=8;d++)for(let f=1;f<=9;f++){
+ let j=axes.findIndex(a=>a[1]===d&&a[2]===f),x=f-5,y=(z-1)*2.75,l=d-4.5;
+ cells.push({x,y,l,j,z,pos:xyz(x,y,l)})}
+ cells.sort((a,b)=>a.pos[2]-b.pos[2]);let marker;
+ for(let {x,y,l,j,z,pos:[X,Y]} of cells){
+ if(j<0){ctx.fillStyle=z===t?'#7591aa':'#3a5065';ctx.beginPath();ctx.arc(X,Y,1.55,0,7);ctx.fill();continue}
+ let v=delta(z,j),r=.39,color=v===null?'#43556b':v===0?'#cfdeec':v>0?'#5df5d1':'#ff995b';
+ let corners=Array.from({length:8},(_,n)=>xyz(x+(n&1?r:-r),y+(n&2?r:-r),l+(n&4?r:-r)));
+ for(let [face,light] of [[s>0?[1,3,7,5]:[0,2,6,4],.54],[c>0?[4,5,7,6]:[0,1,3,2],.78],[[2,3,7,6],1]]){
+ ctx.beginPath();face.forEach(n=>ctx.lineTo(...corners[n].slice(0,2)));ctx.closePath();ctx.fillStyle=color;ctx.globalAlpha=light*(v? .63+.09*Math.abs(v):1);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='#09121c';ctx.stroke()}
+ if(j===i&&z===t)marker=[X,Y];hits.push({X,Y,z,j})}
+ if(marker){ctx.strokeStyle='white';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(...marker,u*.85,0,7);ctx.stroke()}
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+cv.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.min(1.15,Math.max(.12,drag[3]+(e.clientY-drag[1])*.008));draw()};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let dist=a=>Math.hypot(a.X-e.offsetX,a.Y-e.offsetY),a=hits.slice().reverse().sort((a,b)=>dist(a)-dist(b))[0];if(dist(a)<Math.max(14,cv.clientWidth/20))choose(a.z,a.j)}drag=null};
+$('view').onchange=update;$('reset').onclick=()=>{yaw=-.64;pitch=.42;draw()};window.onresize=draw;
+function load(rows,k){if(dirty&&!confirm('未保存の入力を破棄しますか？'))return;dirty=false;data=structuredClone(rows);kind=k;$('notice').textContent='';render()}
+$('demo').onclick=()=>load(demo,'demo');$('clear').onclick=()=>load(demo.map(z=>z.map(()=>[null,null,null])),'manual');
+$('save').onclick=()=>{let a=document.createElement('a');a.download='continuity-local.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,kind,data})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+const arr=(x,n)=>Array.isArray(x)&&x.length===n;
+$('open').onchange=async e=>{let file=e.target.files[0];e.target.value='';if(!file)return;try{
+ if(file.size>8192)throw Error();let o=JSON.parse(await file.text());
+ if(Object.keys(o).sort().join()!=='data,kind,version'||o.version!==1||!['demo','manual'].includes(o.kind)||!arr(o.data,3)||!o.data.every(z=>arr(z,7)&&z.every(r=>arr(r,3)&&r.every(x=>x===null||Number.isInteger(x)&&x>=1&&x<=5))))throw Error();
+ load(o.data,o.kind)}catch{$('notice').textContent='形式を確認できません。現在の入力を保持しました。'}};
+load(demo,'demo')
+</script></html>

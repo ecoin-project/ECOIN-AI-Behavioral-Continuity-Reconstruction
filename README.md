@@ -5,6 +5,7 @@
 **公開試作版 0.2 • 2026-12-28**　本人の会話を公開せずに試せます。モデルの復元、感情の存在、特定モデルの優位性は実証していません。
 
 ## どこから始めるか
+- [協働の変化をたどる3D Cube v0.4](atlas/CUBE.md) ・ [単体HTML](atlas/cube.html)　本人の希望、役割の要件、実際の応答を3時点で比較。
 - [追加試作 v0.3・履歴なしで始める設定と送信前検査](kit/continuity_review/README.md) ・ [既存アプリの開発担当AIへ](kit/continuity_review/HANDOFF.md)
 - [研究本文・全16章](research/pilot-2026-12/README.md) ・ [過去の実験と失敗例](research/pilot-2026-12/experiments.md) ・ [集計CSV](research/pilot-2026-12/results.csv) ・ [AIへの引継ぎ](research/pilot-2026-12/handoff.md)
 - 背景を読む → [研究の経緯と再利用](docs/history.md) ・ [比較手順](docs/protocol.md)
