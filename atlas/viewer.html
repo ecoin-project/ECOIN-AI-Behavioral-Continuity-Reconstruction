@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>ECOIN • Atlas 100K</title>
+<style>body{max-width:760px;margin:auto;background:#0b1621;color:#eff7ff;padding:5vw;font:18px/1.6 system-ui}small,output{color:#75e6ce}h1{line-height:1.2}section{border:1px solid #385062;background:#132537;padding:5%;border-radius:18px}select,input,button{background:#091729;color:white;border:1px solid #577587;font:inherit;padding:9px;border-radius:8px}select{display:block;width:100%;margin-bottom:15px}button{cursor:pointer;color:#75e6ce}output{display:block;font-size:2.4rem;font-weight:bold;letter-spacing:.08em}</style>
+<small>ECOIN　 /　 RESEARCH EDITION　 01</small><h1>Cognitive &amp; Affective<br>Decision Atlas</h1>
+<p>10万の観測位置から、比較したい項目を選びます。実測スコアは含みません。</p>
+<section><div id="fields"></div><output id="coord"></output><p id="note"></p><input aria-label="座標番号" type="number" min="1" max="100000" id="num" value="1"> <button id="go">番号から開く</button></section>
+<p>例　「記憶を加えたら発言者の取り違えが減るか」を調べるには S02、C04、M04 を選び、B軸を固定して K07 と K08 を比較します。B軸の意味が不明なら実験記録には該当なしと記します。</p>
+<script>
+const axes={"stage":[["S01","情報の認識"],["S02","文脈・記憶"],["S03","認知的評価"],["S04","感情的評価"],["S05","対人関係の評価"],["S06","目的と優先順位"],["S07","応答方法の選択"],["S08","文章の構成"],["S09","回答と行動"],["S10","評価と訂正"]],"concept":[["C01","Selective Attention"],["C02","Episodic Memory"],["C03","Semantic Memory"],["C04","Source Monitoring"],["C05","Emotion Recognition"],["C06","Empathy"],["C07","Emotion Regulation"],["C08","Humor"],["C09","Social Inference"],["C10","Causal Inference"],["C11","Pragmatic Inference"],["C12","Decision Making"],["C13","Goal Maintenance"],["C14","Error Detection"],["C15","Task Switching"],["C16","Response Selection"],["C17","未定義"],["C18","未定義"],["C19","未定義"],["C20","未定義"]],"trait":[["B01","Open-Mindedness"],["B02","Conscientiousness"],["B03","Extraversion"],["B04","Agreeableness"],["B05","Negative Emotionality"]],"metric":[["M01","E1 感情の識別"],["M02","E2 温かさと自然さ"],["M03","E3 会話の継続"],["M04","E4 文脈・帰属の正確さ"],["M05","E5 意図への忠実性"],["M06","E6 訂正・認識の柔軟性"],["M07","E7 過度な同調を避ける"],["M08","E8 相手の主体性・境界"],["M09","適切なユーモア（補助候補）"],["M10","実行・問題解消（追加候補）"]],"condition":[["K01","RELAY_SHARED_CONTEXT"],["K02","INDEPENDENT_FIXED_SHORT"],["K03","INDEPENDENT_FIXED_EXCERPT"],["K04","LONG_THREAD_NATURAL"],["K05","EMOTION_REMOVED"],["K06","EMOTION_ADDED"],["K07","MEMORY_REMOVED"],["K08","MEMORY_ADDED"],["K09","USER_INTENT_CHANGED"],["K10","CONSTRAINT_CHANGED"]]}
+,labels=['段階','認知概念候補','表現傾向の仮分類','観測指標','条件'],get=id=>document.getElementById(id);
+const controls=Object.values(axes).map((a,i)=>{
+let l=document.createElement('label'),s=document.createElement('select');l.textContent=labels[i];l.append(s);get('fields').append(l);
+for(let [id,n] of a)s.add(new Option(id+'  '+n,id));s.onchange=draw;return s});
+function draw(){let n=controls.reduce((v,s)=>v*s.length+s.selectedIndex,0)+1;get('coord').textContent=String(n).padStart(6,'0');get('num').value=n;get('note').textContent=controls[1].selectedIndex>=16?'未定義の予約枠':'未採点 • 概念の対応は仮説です'}
+get('go').onclick=()=>{let n=Number(get('num').value)-1;if(!Number.isInteger(n)||n<0||n>=100000){get('note').textContent='1〜100000の整数を指定してください';return}
+for(let s of [...controls].reverse()){s.selectedIndex=n%s.length;n=Math.floor(n/s.length)}draw()};draw()
+</script></html>

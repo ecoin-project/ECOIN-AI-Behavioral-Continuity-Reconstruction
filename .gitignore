@@ -16,3 +16,4 @@
 !/kit/smoke.py
 !/sheets/0[1-9]-*.csv
 !/sheets/10-explorer.csv
+!/kit/explorer.py

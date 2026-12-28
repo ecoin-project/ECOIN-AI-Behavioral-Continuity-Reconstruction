@@ -1,0 +1,8 @@
+﻿起点,引き継いだ内容,状態
+数列実験・Decision Audit,要求と観測と訂正の分離,設計原則
+AI Behavioral Architecture,応答選択と結果の区別,設計原則
+Dialogue Comparison,M01〜08の観測指標,軸として収録
+Atlas Pilot,5軸と座標順序,公開用再実装
+Atlas → Continuity,M02・04・05・10,採点処理
+Historical Replay,過去例と評価例の分離,簡易実装
+Lineage・Meaning Trace・AI Kitchen,履歴と実行の接続,統合案

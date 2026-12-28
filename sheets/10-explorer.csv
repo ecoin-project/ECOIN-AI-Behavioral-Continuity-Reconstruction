@@ -1,0 +1,7 @@
+﻿field,用途
+source,履歴・再現アプリ・外部を分離
+model_label,回答単位の記録値。欠損は不明
+context,場面・履歴長・資料有無
+response_id,端末内の仮ID
+result,結果と訂正の記録
+coverage,分母と除外理由
