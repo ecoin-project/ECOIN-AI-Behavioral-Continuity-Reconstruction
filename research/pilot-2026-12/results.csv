@@ -1,0 +1,7 @@
+trial,method,n,length_mae_chars,question_error_rate,bold_error_rate,heading_error_rate
+initial,baseline,17,646.4118,0.2353,0,0.1176
+initial,retrieval,17,746.9412,0.2941,0,0.1176
+expanded,baseline,44,698.5455,0.3182,0.0227,0.1364
+expanded,retrieval,44,674.8182,0.5227,0.0227,0.1591
+previous_turn,global,37,754.0135,0.2162,0,0.0541
+previous_turn,previous,37,654.4054,0.1892,0,0.0811

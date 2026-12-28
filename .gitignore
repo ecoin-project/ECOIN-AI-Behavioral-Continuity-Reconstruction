@@ -17,3 +17,7 @@
 !/sheets/0[1-9]-*.csv
 !/sheets/10-explorer.csv
 !/kit/explorer.py
+!/research/pilot-2026-12/README.md
+!/research/pilot-2026-12/experiments.md
+!/research/pilot-2026-12/handoff.md
+!/research/pilot-2026-12/results.csv
