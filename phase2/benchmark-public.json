@@ -1,0 +1,331 @@
+{
+  "arms": [
+    {
+      "arm": "base",
+      "condition": "K02",
+      "correct": 1,
+      "total": 12
+    },
+    {
+      "arm": "behavior",
+      "condition": "K02",
+      "correct": 9,
+      "total": 12
+    },
+    {
+      "arm": "custom",
+      "condition": "K02",
+      "correct": 2,
+      "total": 12
+    },
+    {
+      "arm": "examples",
+      "condition": "K02",
+      "correct": 8,
+      "total": 12
+    },
+    {
+      "arm": "integrated",
+      "condition": "K02",
+      "correct": 9,
+      "total": 12
+    },
+    {
+      "arm": "memory",
+      "condition": "K02",
+      "correct": 2,
+      "total": 12
+    },
+    {
+      "arm": "base",
+      "condition": "K06",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "behavior",
+      "condition": "K06",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "custom",
+      "condition": "K06",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "examples",
+      "condition": "K06",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "integrated",
+      "condition": "K06",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "memory",
+      "condition": "K06",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "base",
+      "condition": "K09",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "behavior",
+      "condition": "K09",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "custom",
+      "condition": "K09",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "examples",
+      "condition": "K09",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "integrated",
+      "condition": "K09",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "memory",
+      "condition": "K09",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "base",
+      "condition": "K10",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "behavior",
+      "condition": "K10",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "custom",
+      "condition": "K10",
+      "correct": 0,
+      "total": 1
+    },
+    {
+      "arm": "examples",
+      "condition": "K10",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "integrated",
+      "condition": "K10",
+      "correct": 1,
+      "total": 1
+    },
+    {
+      "arm": "memory",
+      "condition": "K10",
+      "correct": 0,
+      "total": 1
+    }
+  ],
+  "details": [
+    {
+      "case": 17,
+      "expected": "listen",
+      "integrated": "listen",
+      "kit_plus": "listen"
+    },
+    {
+      "case": 18,
+      "expected": "draft",
+      "integrated": "draft",
+      "kit_plus": "draft"
+    },
+    {
+      "case": 19,
+      "expected": "fix",
+      "integrated": "fix",
+      "kit_plus": "draft"
+    },
+    {
+      "case": 20,
+      "expected": "step",
+      "integrated": "step",
+      "kit_plus": "ask"
+    },
+    {
+      "case": 21,
+      "expected": "listen",
+      "integrated": "listen",
+      "kit_plus": "listen"
+    },
+    {
+      "case": 22,
+      "expected": "draft",
+      "integrated": "draft",
+      "kit_plus": "draft"
+    },
+    {
+      "case": 23,
+      "expected": "fix",
+      "integrated": "fix",
+      "kit_plus": "fix"
+    },
+    {
+      "case": 24,
+      "expected": "step",
+      "integrated": "step",
+      "kit_plus": "step"
+    },
+    {
+      "case": 25,
+      "expected": "step",
+      "integrated": "listen",
+      "kit_plus": "listen"
+    },
+    {
+      "case": 26,
+      "expected": "ask",
+      "integrated": "fix",
+      "kit_plus": "draft"
+    },
+    {
+      "case": 27,
+      "expected": "listen",
+      "integrated": "ask",
+      "kit_plus": "fix"
+    },
+    {
+      "case": 28,
+      "expected": "draft",
+      "integrated": "draft",
+      "kit_plus": "draft"
+    }
+  ],
+  "failed_case_ids_including_variants": {
+    "base": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28
+    ],
+    "behavior": [
+      17,
+      25,
+      26,
+      27
+    ],
+    "custom": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28
+    ],
+    "examples": [
+      17,
+      20,
+      25,
+      27,
+      28
+    ],
+    "integrated": [
+      17,
+      25,
+      26,
+      27
+    ],
+    "memory": [
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28
+    ]
+  },
+  "fork": {
+    "expected": 3,
+    "kit": 1,
+    "phase2": 3,
+    "selected_only": 2
+  },
+  "human_ratings": null,
+  "jobs": 270,
+  "kind": "synthetic_action_only",
+  "kit_plus_correct": 7,
+  "matched_outcomes": {
+    "both": 7,
+    "gain": 2,
+    "neither": 3
+  },
+  "recovery": {
+    "all_branches": {
+      "kit": {
+        "correct": 192,
+        "expected": 320,
+        "missing": 128,
+        "unexpected": 0
+      },
+      "phase2": {
+        "correct": 320,
+        "expected": 320,
+        "missing": 0,
+        "unexpected": 0
+      }
+    },
+    "duplicates": 64,
+    "factorial_threads": 128,
+    "selected": {
+      "kit": {
+        "correct": 192,
+        "expected": 256,
+        "missing": 64,
+        "unexpected": 0
+      },
+      "phase2": {
+        "correct": 256,
+        "expected": 256,
+        "missing": 0,
+        "unexpected": 0
+      }
+    }
+  },
+  "repeats": 3,
+  "two_sided_exact_p": 0.5,
+  "unique_cases": 12
+}

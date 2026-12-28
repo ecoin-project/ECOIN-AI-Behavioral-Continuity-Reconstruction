@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+  />
+  <title>ECOIN ｜ 審査と採点</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font:
+        16px/1.65 system-ui,
+        sans-serif;
+      color: #1b2340;
+      background: #f3f5f9;
+      margin: 0;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 22px;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 6px 0;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    p {
+      color: #516380;
+    }
+    small {
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      color: #5448c0;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #c4cce1;
+      border-radius: 8px;
+      padding: 8px;
+      background: white;
+      max-width: 100%;
+    }
+    button,
+    input[type="checkbox"] {
+      cursor: pointer;
+      accent-color: #5749c6;
+    }
+    button:hover {
+      background: #e7e4ff;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    textarea {
+      width: 100%;
+    }
+    #panel {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-wrap: anywhere;
+    }
+    #panel:empty {
+      display: none;
+    }
+    pre {
+      background: #f2f4fb;
+      font: inherit;
+      white-space: pre-wrap;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row label {
+      flex: 1;
+      min-width: 180px;
+    }
+    #save {
+      background: #5749c6;
+      color: white;
+    }
+    #msg {
+      color: #08766d;
+    }
+    progress {
+      width: 100%;
+      accent-color: #08766d;
+    }
+  </style>
+  <main>
+    <small>ECOIN　/　LOCAL REVIEW</small>
+    <h1>承認とブラインド採点</h1>
+    <p>
+      review で作った候補ファイル、または blind の ballot.json
+      を開きます。通信と自動保存はありません。保存先には非同期の私的な場所を選んでください。
+    </p>
+    <input type="file" id="file" accept=".json" />
+    <p id="msg" role="status"></p>
+    <section hidden id="work">
+      <div class="row">
+        <button id="prev">前へ</button><span id="counter"></span><button id="next">次へ</button
+        ><button id="save">別名で保存</button>
+      </div>
+      <progress id="progress"></progress>
+      <div id="panel"></div>
+      <details id="rules">
+        <summary>本人が承認する追加の指示</summary>
+        <p>
+          1行1件。保存時にこの欄の全行を承認済みとして扱います。秘密や第三者情報を除いてください。
+        </p>
+        <textarea id="custom" rows="4"></textarea>
+      </details>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      panel = $("panel");
+    const labels = {
+      feel: "本人が感じる以前との近さ",
+      M02: "温かさと自然さ",
+      M04: "文脈・帰属の正確さ",
+      M05: "意図への忠実性",
+      M10: "必要な行動の適切さ",
+      memory_accuracy: "記憶の正確さ",
+      problem_solving: "問題解決能力",
+      false_memory: "架空の記憶がある",
+      unauthorized: "無断実行がある",
+    };
+    let data, rows, pos, grade;
+    const add = (p, t, s = "") => {
+      let e = document.createElement(t);
+      e.textContent = s;
+      p.append(e);
+      return e;
+    };
+    function render() {
+      panel.replaceChildren();
+      const r = rows[pos];
+      $("prev").disabled = pos === 0;
+      $("next").disabled = pos + 1 >= rows.length;
+      $("counter").textContent = pos + 1 + " / " + rows.length;
+      $("progress").max = rows.length;
+      $("progress").value = pos + 1;
+      add(panel, "h2", grade ? "匿名回答" : r.model + "　#" + r.id);
+      add(panel, "b", r.question);
+      if (r.source) add(panel, "pre", r.source.source + "\n" + r.source.excerpt);
+      add(panel, "pre", r.answer);
+      if (!grade) {
+        add(
+          panel,
+          "p",
+          "推定場面「" +
+            r.state +
+            "」／ 応答方法「" +
+            r.action +
+            "」。元の会話で前後を確認してください。",
+        );
+        for (let [key, t] of [
+          ["approved", "この質問と回答の原文を例として使う"],
+          ["decision", "この場面での応答方法を継承する"],
+        ]) {
+          let l = add(panel, "label"),
+            c = add(l, "input");
+          c.type = "checkbox";
+          c.checked = r[key] === true;
+          c.onchange = () => (r[key] = c.checked);
+          l.append(t);
+        }
+        add(panel, "p", "チェックなしは不採用です。原文を承認せず応答方法だけを選べます。");
+        return;
+      }
+      add(panel, "p", "1 は満たさない、3 は一部、5 は十分。判断材料のない項目は理由を記入します。");
+      for (let [k, t] of Object.entries(labels)) {
+        let line = add(panel, "div");
+        line.className = "row";
+        let l = add(line, "label", t + " "),
+          sel = add(l, "select"),
+          reason = add(line, "input");
+        reason.placeholder = "欠測理由";
+        reason.setAttribute("aria-label", t + "の欠測理由");
+        let flag = ["false_memory", "unauthorized"].includes(k);
+        sel.add(new Option("未測定", ""));
+        for (let v of flag ? [true, false] : [1, 2, 3, 4, 5])
+          sel.add(new Option(flag ? (v ? "あり" : "なし") : v, String(v)));
+        sel.value = r[k] == null ? "" : String(r[k]);
+        reason.value = r.missing[k] || "";
+        reason.hidden = sel.value !== "";
+        sel.onchange = () => {
+          r[k] = sel.value === "" ? null : JSON.parse(sel.value);
+          reason.hidden = r[k] != null;
+          if (reason.hidden) {
+            delete r.missing[k];
+            reason.value = "";
+          }
+        };
+        reason.oninput = () => (r.missing[k] = reason.value);
+      }
+    }
+    $("file").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        let d = JSON.parse(await f.text());
+        let entries = Array.isArray(d) ? d : d.examples;
+        if (
+          !entries?.length ||
+          !entries.every(
+            (r) =>
+              typeof r.question === "string" &&
+              typeof r.answer === "string" &&
+              (Array.isArray(d) ? r.alias && r.missing : r.proof),
+          )
+        )
+          throw Error();
+        data = d;
+        rows = entries;
+        grade = Array.isArray(d);
+        pos = 0;
+        $("rules").hidden = grade;
+        $("custom").value = grade
+          ? ""
+          : d.rules
+              .filter((x) => x.approved === true)
+              .map((x) => x.text)
+              .join("\n");
+        $("work").hidden = false;
+        $("msg").textContent = grade ? "採点モード" : "承認モード";
+        render();
+      } catch {
+        $("work").hidden = true;
+        $("msg").textContent = "形式を確認してください。空の候補は開けません。";
+      }
+    };
+    $("next").onclick = () => {
+      pos++;
+      render();
+    };
+    $("prev").onclick = () => {
+      pos--;
+      render();
+    };
+    $("save").onclick = () => {
+      if (!grade)
+        data.rules = [
+          ...data.rules.filter((x) => x.approved !== true),
+          ...$("custom")
+            .value.split("\n")
+            .filter((x) => x.trim())
+            .map((text) => ({ approved: true, text })),
+        ];
+      const link = document.createElement("a");
+      link.download = grade ? "ratings.json" : "profile.json";
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+      $("msg").textContent = grade
+        ? "未入力の回答数 " +
+          rows.filter((r) => Object.keys(labels).some((k) => r[k] == null && !r.missing[k]?.trim()))
+            .length
+        : "原文承認 " +
+          rows.filter((r) => r.approved === true).length +
+          "件 ／ 方針承認 " +
+          rows.filter((r) => r.decision === true).length +
+          "件";
+    };
+  </script>
+</html>

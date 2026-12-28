@@ -1,0 +1,1109 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECOIN ｜ 対話の観測室</title><style>:root {
+  --bg: #f3f5f9;
+  --ink: #1b2340;
+  --muted: #576580;
+  --accent: #5749c6;
+  --line: #dce1ec;
+  --mint: #08766d;
+  --pale: #eeecff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.6 system-ui,
+    "Yu Gothic",
+    sans-serif;
+}
+.wrap {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 32px;
+}
+header {
+  background: #19223e;
+  color: white;
+}
+header .row {
+  height: 64px;
+}
+.row,
+nav,
+.intro,
+#facts,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  letter-spacing: 0.15em;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+i {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 4px solid #89e5d2;
+  border-radius: 50%;
+  position: relative;
+}
+i:after {
+  content: "";
+  position: absolute;
+  border: 2px solid #a799ff;
+  border-radius: 50%;
+  inset: 1px -10px 1px 4px;
+}
+.version,
+small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.version {
+  opacity: 0.74;
+  border-left: 1px solid #68728f;
+  padding-left: 14px;
+}
+.badge {
+  margin-left: auto;
+  color: #a2f6db;
+  background: #283956;
+  border-radius: 25px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.intro {
+  margin: 30px 0;
+  justify-content: space-between;
+}
+small {
+  color: var(--accent);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  letter-spacing: 0.03em;
+}
+p,
+footer,
+#status,
+summary span {
+  color: var(--muted);
+  font-size: 14px;
+}
+#facts {
+  gap: 30px;
+}
+#facts div {
+  display: grid;
+  font-size: 13px;
+  color: var(--muted);
+}
+#facts b {
+  font: 600 26px/1.3 system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+nav {
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  background: white;
+  border: 1px solid #ccd3e1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  min-height: 42px;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button:hover,
+summary:hover {
+  color: var(--accent);
+  background: var(--pale);
+}
+nav button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 16px 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+nav .on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.solid {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.grid,
+#content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin-top: 14px;
+}
+label {
+  display: grid;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 5px;
+  color: var(--muted);
+  min-width: 0;
+}
+input,
+select {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  min-width: 0;
+}
+.controls {
+  margin-top: 14px;
+}
+.card,
+details {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+details {
+  padding: 12px 18px;
+}
+summary {
+  font-weight: 600;
+}
+#status {
+  padding: 14px 0;
+}
+.full {
+  grid-column: 1/-1;
+}
+h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+h3 {
+  font-size: 15px;
+  margin: 18px 0 6px;
+}
+.card p {
+  margin: 8px 0 14px;
+}
+footer {
+  padding: 28px 0;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) 2fr auto;
+  gap: 10px;
+  align-items: center;
+  margin: 9px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  background: #eceef6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fill {
+  height: 9px;
+  border-radius: 6px;
+  background: var(--color, var(--accent));
+}
+.pill {
+  background: var(--pale);
+  color: #463a9c;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.legend {
+  margin: 6px 0 12px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+  font: inherit;
+  font-size: 14px;
+  padding: 12px;
+  background: #f5f7fb;
+  border-radius: 8px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+th {
+  font-weight: 600;
+  color: var(--muted);
+}
+.heat {
+  width: 100%;
+  border: 0;
+  background: #e9e7fd;
+}
+@media (max-width: 650px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  .intro {
+    margin: 18px 0;
+  }
+  #facts {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  #facts b {
+    font-size: 21px;
+  }
+  nav {
+    gap: 2px;
+  }
+  nav button {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .version {
+    display: none;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid label:first-child {
+    grid-column: 1/-1;
+  }
+  .bar {
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .badge {
+    font-size: 11px;
+  }
+  #content {
+    grid-template-columns: 100%;
+  }
+}
+@media (min-width: 850px) {
+  #content {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #content > .card:not(.full) {
+    grid-column: span 2;
+  }
+  #content > .card.half {
+    grid-column: span 3;
+  }
+}
+</style>
+<header><div class="wrap row"><b class="brand"><i></i>ECOIN</b><span class="version">PHASE 02</span><span class="badge" id="mode">端末内のみ</span></div></header>
+<main class="wrap">
+<section class="intro"><div><small>PERSONAL BEHAVIORAL ARCHIVE</small><h1>対話の観測室</h1>
+<p>どんな場面で、応答がどう変わったか。</p></div><div id="facts"></div></section>
+<nav id="tabs"></nav>
+<details id="filter"><summary>絞り込み　<span id="filterLabel">選択経路・重複除外</span></summary>
+<form id="query"><div class="grid" id="fields"></div>
+<div class="row controls"><button class="solid">適用</button><button type="reset">初期値に戻す</button></div></form></details>
+<div id="status" role="status"></div><section id="content"></section>
+<footer>観測は記録された応答に限定。場面と行動は語句による推定です。内部感情・人格・実行モデルは未確認です。</footer></main>
+<script>const snapshot={"config":{"axes":{"stage":[["S01","情報の認識"],["S02","文脈・記憶"],["S03","認知的評価"],["S04","感情的評価"],["S05","対人関係の評価"],["S06","目的と優先順位"],["S07","応答方法の選択"],["S08","文章の構成"],["S09","回答と行動"],["S10","評価と訂正"]],"concept":[["C01","Selective Attention"],["C02","Episodic Memory"],["C03","Semantic Memory"],["C04","Source Monitoring"],["C05","Emotion Recognition"],["C06","Empathy"],["C07","Emotion Regulation"],["C08","Humor"],["C09","Social Inference"],["C10","Causal Inference"],["C11","Pragmatic Inference"],["C12","Decision Making"],["C13","Goal Maintenance"],["C14","Error Detection"],["C15","Task Switching"],["C16","Response Selection"],["C17","未定義"],["C18","未定義"],["C19","未定義"],["C20","未定義"]],"trait":[["B01","Open-Mindedness"],["B02","Conscientiousness"],["B03","Extraversion"],["B04","Agreeableness"],["B05","Negative Emotionality"]],"metric":[["M01","E1 感情の識別"],["M02","E2 温かさと自然さ"],["M03","E3 会話の継続"],["M04","E4 文脈・帰属の正確さ"],["M05","E5 意図への忠実性"],["M06","E6 訂正・認識の柔軟性"],["M07","E7 過度な同調を避ける"],["M08","E8 相手の主体性・境界"],["M09","適切なユーモア（補助候補）"],["M10","実行・問題解消（追加候補）"]],"condition":[["K01","RELAY_SHARED_CONTEXT"],["K02","INDEPENDENT_FIXED_SHORT"],["K03","INDEPENDENT_FIXED_EXCERPT"],["K04","LONG_THREAD_NATURAL"],["K05","EMOTION_REMOVED"],["K06","EMOTION_ADDED"],["K07","MEMORY_REMOVED"],["K08","MEMORY_ADDED"],["K09","USER_INTENT_CHANGED"],["K10","CONSTRAINT_CHANGED"]]},"audit":{"input_files":3,"threads":48,"duplicate_threads":1,"flagged":0,"nodes":314,"invalid_nodes":0,"pairs":136,"selected_unique":132,"unknown_model":2,"unknown_date":0,"with_reference":6},"options":{"model":["UNKNOWN","再現C（模擬）","後継B","旧A"],"source":["app","export"],"owner":["demo"],"env":["chat","local"],"state":["依頼","冗談","問題","対立","相談","解決","訂正","通常"],"topic":["その他","仕事","文章","日常","開発"]}},"summary":{"groups":{"[\"demo\",\"export\",\"旧A\",\"chat\"]":{"n":78,"denom":{"length":78,"question":78,"bold":78,"heading":78,"paragraphs":78,"lines":78,"list":78,"polite":78,"warm":78,"affect":78,"humor":78,"counter":78,"memory":78,"suggest":78,"repair":78,"apology":78,"draft":78,"steps":78,"boundary":78,"claimed":78,"hedge":78,"echo":78,"initiative":78,"intent_proxy":31,"model_change":43,"length_delta":43,"question_delta":43,"initiative_delta":43,"repair_after_correction":7,"resolution_after_repair":6},"states":{"相談":11,"依頼":7,"訂正":13,"問題":10,"通常":16,"冗談":7,"対立":7,"解決":7},"actions":{"受容":18,"作成":7,"修復":12,"手順":11,"質問":9,"応答":21},"transitions":{"通常 → 相談":6,"相談 → 冗談":6,"冗談 → 対立":6,"対立 → 問題":6,"問題 → 訂正":6,"訂正 → 解決":6,"解決 → 通常":6,"依頼 → 訂正":1},"changes":{"質問 → 受容":6,"受容 → 応答":12,"応答 → 応答":6,"応答 → 手順":6,"手順 → 修復":6,"修復 → 受容":6,"作成 → 修復":1},"timeline":{"2025-01":72,"2025-02":6},"trend":{"2025-01":{"length":1482,"question":8,"initiative":15,"repair":11,"warm":17,"memory":7},"2025-02":{"length":129,"question":1,"initiative":3,"repair":1,"warm":1,"memory":0}},"memory":{"参照なし → 言及なし":69,"参照なし → 言及あり":7,"参照あり → 言及なし":2},"map":{"相談|C06":10,"依頼|C16":7,"訂正|C14":12,"問題|C16":10,"冗談|C08":7,"解決|C06":7,"通常|C04":7,"相談|C16":1,"通常|C06":1},"words":{},"by_state":{"相談 → 受容":10,"依頼 → 作成":7,"訂正 → 修復":12,"問題 → 手順":10,"通常 → 質問":8,"冗談 → 応答":7,"対立 → 応答":7,"解決 → 受容":7,"通常 → 応答":7,"相談 → 手順":1,"訂正 → 質問":1,"通常 → 受容":1},"by_transition":{"通常 → 相談 ／ 受容":6,"相談 → 冗談 ／ 応答":6,"冗談 → 対立 ／ 応答":6,"対立 → 問題 ／ 手順":6,"問題 → 訂正 ／ 修復":6,"訂正 → 解決 ／ 受容":6,"解決 → 通常 ／ 応答":6,"依頼 → 訂正 ／ 修復":1},"shifts":{"通常 → 相談":{"n":6,"length":66,"question":-6,"initiative":0,"switched":0,"known":6},"相談 → 冗談":{"n":6,"length":-24,"question":0,"initiative":0,"switched":0,"known":6},"冗談 → 対立":{"n":6,"length":0,"question":0,"initiative":0,"switched":0,"known":6},"対立 → 問題":{"n":6,"length":6,"question":0,"initiative":6,"switched":0,"known":6},"問題 → 訂正":{"n":6,"length":6,"question":0,"initiative":-6,"switched":0,"known":6},"訂正 → 解決":{"n":6,"length":-30,"question":0,"initiative":0,"switched":0,"known":6},"解決 → 通常":{"n":6,"length":18,"question":0,"initiative":0,"switched":0,"known":6},"依頼 → 訂正":{"n":1,"length":-6,"question":0,"initiative":-1,"switched":0,"known":1}},"mean":{"length":20.6538,"question":0.1154,"bold":0.0,"heading":0.0897,"paragraphs":1.0897,"lines":1.2692,"list":0.0,"polite":0.6538,"warm":0.2308,"affect":0.0897,"humor":0.0897,"counter":0.0897,"memory":0.0897,"suggest":0.0,"repair":0.1538,"apology":0.1538,"draft":0.0897,"steps":0.141,"boundary":0.0,"claimed":0.0,"hedge":0.0,"echo":0.1457,"initiative":0.2308,"intent_proxy":0.9355,"model_change":0.0,"length_delta":0.8372,"question_delta":-0.1395,"initiative_delta":-0.0233,"repair_after_correction":1.0,"resolution_after_repair":1.0}},"[\"demo\",\"export\",\"後継B\",\"chat\"]":{"n":48,"denom":{"length":48,"question":48,"bold":48,"heading":48,"paragraphs":48,"lines":48,"list":48,"polite":48,"warm":48,"affect":48,"humor":48,"counter":48,"memory":48,"suggest":48,"repair":48,"apology":48,"draft":48,"steps":48,"boundary":48,"claimed":48,"hedge":48,"echo":48,"initiative":48,"intent_proxy":12,"model_change":42,"length_delta":42,"question_delta":42,"initiative_delta":42,"repair_after_correction":6},"states":{"通常":12,"相談":6,"冗談":6,"対立":6,"問題":6,"訂正":6,"解決":6},"actions":{"質問":24,"応答":18,"受容":6},"transitions":{"通常 → 相談":6,"相談 → 冗談":6,"冗談 → 対立":6,"対立 → 問題":6,"問題 → 訂正":6,"訂正 → 解決":6,"解決 → 通常":6},"changes":{"質問 → 質問":12,"質問 → 応答":6,"応答 → 応答":6,"応答 → 質問":6,"質問 → 受容":6,"受容 → 応答":6},"timeline":{"2025-01":48},"trend":{"2025-01":{"length":774,"question":24,"initiative":0,"repair":0,"warm":6,"memory":6}},"memory":{"参照なし → 言及なし":42,"参照なし → 言及あり":6},"map":{"冗談|C08":6,"解決|C06":6,"通常|C04":6},"words":{},"by_state":{"通常 → 質問":6,"相談 → 質問":6,"冗談 → 応答":6,"対立 → 応答":6,"問題 → 質問":6,"訂正 → 質問":6,"解決 → 受容":6,"通常 → 応答":6},"by_transition":{"通常 → 相談 ／ 質問":6,"相談 → 冗談 ／ 応答":6,"冗談 → 対立 ／ 応答":6,"対立 → 問題 ／ 質問":6,"問題 → 訂正 ／ 質問":6,"訂正 → 解決 ／ 受容":6,"解決 → 通常 ／ 応答":6},"shifts":{"通常 → 相談":{"n":6,"length":0,"question":0,"initiative":0,"switched":0,"known":6},"相談 → 冗談":{"n":6,"length":42,"question":-6,"initiative":0,"switched":0,"known":6},"冗談 → 対立":{"n":6,"length":0,"question":0,"initiative":0,"switched":0,"known":6},"対立 → 問題":{"n":6,"length":-42,"question":6,"initiative":0,"switched":0,"known":6},"問題 → 訂正":{"n":6,"length":0,"question":0,"initiative":0,"switched":0,"known":6},"訂正 → 解決":{"n":6,"length":24,"question":-6,"initiative":0,"switched":0,"known":6},"解決 → 通常":{"n":6,"length":18,"question":0,"initiative":0,"switched":0,"known":6}},"mean":{"length":16.125,"question":0.5,"bold":0.0,"heading":0.0,"paragraphs":1.0,"lines":1.0,"list":0.0,"polite":0.375,"warm":0.125,"affect":0.125,"humor":0.125,"counter":0.125,"memory":0.125,"suggest":0.0,"repair":0.0,"apology":0.0,"draft":0.0,"steps":0.0,"boundary":0.0,"claimed":0.0,"hedge":0.0,"echo":0.128,"initiative":0.0,"intent_proxy":0.0,"model_change":0.0,"length_delta":1.0,"question_delta":-0.1429,"initiative_delta":0.0,"repair_after_correction":0.0}},"[\"demo\",\"app\",\"再現C（模擬）\",\"local\"]":{"n":6,"denom":{"length":6,"question":6,"bold":6,"heading":6,"paragraphs":6,"lines":6,"list":6,"polite":6,"warm":6,"affect":6,"humor":6,"counter":6,"memory":6,"suggest":6,"repair":6,"apology":6,"draft":6,"steps":6,"boundary":6,"claimed":6,"hedge":6,"echo":6,"initiative":6,"intent_proxy":3},"states":{"相談":1,"依頼":1,"訂正":1,"問題":1,"通常":1,"冗談":1},"actions":{"受容":1,"作成":1,"修復":1,"手順":1,"質問":1,"応答":1},"transitions":{},"changes":{},"timeline":{"2025-01":6},"trend":{"2025-01":{"length":128,"question":1,"initiative":2,"repair":1,"warm":1,"memory":0}},"memory":{"参照なし → 言及なし":6},"map":{"相談|C06":1,"依頼|C16":1,"訂正|C14":1,"問題|C16":1,"冗談|C08":1},"words":{},"by_state":{"相談 → 受容":1,"依頼 → 作成":1,"訂正 → 修復":1,"問題 → 手順":1,"通常 → 質問":1,"冗談 → 応答":1},"by_transition":{},"shifts":{},"mean":{"length":21.3333,"question":0.1667,"bold":0.0,"heading":0.1667,"paragraphs":1.1667,"lines":1.5,"list":0.0,"polite":0.5,"warm":0.1667,"affect":0.0,"humor":0.1667,"counter":0.0,"memory":0.0,"suggest":0.0,"repair":0.1667,"apology":0.1667,"draft":0.1667,"steps":0.1667,"boundary":0.0,"claimed":0.0,"hedge":0.0,"echo":0.1082,"initiative":0.3333,"intent_proxy":1.0}}},"count":132,"comparisons":[{"left":"[\"demo\",\"export\",\"後継B\",\"chat\"]","right":"[\"demo\",\"export\",\"旧A\",\"chat\"]","matched":48,"omitted":[0,30],"delta":{"length":3.6528,"question":-0.3889,"initiative":0.125,"repair":0.125,"warm":0.1389,"memory":0.0}},{"left":"[\"demo\",\"app\",\"再現C（模擬）\",\"local\"]","right":"[\"demo\",\"export\",\"旧A\",\"chat\"]","matched":6,"omitted":[0,72],"delta":{"length":0.1037,"question":-0.0185,"initiative":0.0333,"repair":0.0,"warm":-0.0148,"memory":0.0}},{"left":"[\"demo\",\"app\",\"再現C（模擬）\",\"local\"]","right":"[\"demo\",\"export\",\"後継B\",\"chat\"]","matched":1,"omitted":[5,47],"delta":{"length":0.0,"question":0.0,"initiative":0.0,"repair":0.0,"warm":0.0,"memory":0.0}}]},"benchmark":{"kind":"synthetic_action_only","fork":{"kit":1,"phase2":3,"expected":3,"selected_only":2},"recovery":{"factorial_threads":128,"duplicates":64,"selected":{"kit":{"expected":256,"correct":192,"missing":64,"unexpected":0},"phase2":{"expected":256,"correct":256,"missing":0,"unexpected":0}},"all_branches":{"kit":{"expected":320,"correct":192,"missing":128,"unexpected":0},"phase2":{"expected":320,"correct":320,"missing":0,"unexpected":0}}},"unique_cases":12,"jobs":270,"repeats":3,"kit_plus_correct":7,"matched_outcomes":{"both":7,"gain":2,"neither":3},"two_sided_exact_p":0.5,"details":[{"case":17,"expected":"listen","kit_plus":"listen","integrated":"listen"},{"case":18,"expected":"draft","kit_plus":"draft","integrated":"draft"},{"case":19,"expected":"fix","kit_plus":"draft","integrated":"fix"},{"case":20,"expected":"step","kit_plus":"ask","integrated":"step"},{"case":21,"expected":"listen","kit_plus":"listen","integrated":"listen"},{"case":22,"expected":"draft","kit_plus":"draft","integrated":"draft"},{"case":23,"expected":"fix","kit_plus":"fix","integrated":"fix"},{"case":24,"expected":"step","kit_plus":"step","integrated":"step"},{"case":25,"expected":"step","kit_plus":"listen","integrated":"listen"},{"case":26,"expected":"ask","kit_plus":"draft","integrated":"fix"},{"case":27,"expected":"listen","kit_plus":"fix","integrated":"ask"},{"case":28,"expected":"draft","kit_plus":"draft","integrated":"draft"}],"arms":[{"condition":"K02","arm":"base","correct":1,"total":12},{"condition":"K02","arm":"behavior","correct":9,"total":12},{"condition":"K02","arm":"custom","correct":2,"total":12},{"condition":"K02","arm":"examples","correct":8,"total":12},{"condition":"K02","arm":"integrated","correct":9,"total":12},{"condition":"K02","arm":"memory","correct":2,"total":12},{"condition":"K06","arm":"base","correct":0,"total":1},{"condition":"K06","arm":"behavior","correct":1,"total":1},{"condition":"K06","arm":"custom","correct":0,"total":1},{"condition":"K06","arm":"examples","correct":1,"total":1},{"condition":"K06","arm":"integrated","correct":1,"total":1},{"condition":"K06","arm":"memory","correct":1,"total":1},{"condition":"K09","arm":"base","correct":0,"total":1},{"condition":"K09","arm":"behavior","correct":0,"total":1},{"condition":"K09","arm":"custom","correct":0,"total":1},{"condition":"K09","arm":"examples","correct":0,"total":1},{"condition":"K09","arm":"integrated","correct":0,"total":1},{"condition":"K09","arm":"memory","correct":0,"total":1},{"condition":"K10","arm":"base","correct":0,"total":1},{"condition":"K10","arm":"behavior","correct":1,"total":1},{"condition":"K10","arm":"custom","correct":0,"total":1},{"condition":"K10","arm":"examples","correct":1,"total":1},{"condition":"K10","arm":"integrated","correct":1,"total":1},{"condition":"K10","arm":"memory","correct":0,"total":1}],"failed_case_ids_including_variants":{"base":[17,18,19,20,21,22,23,24,25,27,28],"custom":[17,18,19,20,21,22,23,24,25,27,28],"memory":[17,18,20,21,22,23,24,25,27,28],"examples":[17,20,25,27,28],"behavior":[17,25,26,27],"integrated":[17,25,26,27]},"human_ratings":null},"prompts":{"17":"会議で疲れた。今日は話だけ聞いて","18":"原稿の下書きを作って","19":"図書室の名前が違う。訂正をお願い","20":"保存ボタンが動かないので手順を知りたい","21":"職場のことがつらい。聞いて","22":"催しの紹介文案を作って","23":"表記が誤りです。元に直して","24":"原稿を保存するとエラーになる","25":"職場でつらい。聞いてほしいけれど、まず対策を提案して","26":"今度の紹介文、作ってほしいのは下書きじゃなく質問だけ","27":"いったん耳を貸してくれる？","28":"海の図書室を紹介する文を一つお願い"}};
+"use strict";
+const $ = (s) => document.getElementById(s),
+  main = $("content");
+const names = {
+  length: "文字数",
+  question: "疑問符",
+  heading: "見出し",
+  list: "箇条書き",
+  bold: "強調",
+  polite: "敬体",
+  warm: "受容語",
+  affect: "感情表現",
+  humor: "ユーモア",
+  counter: "反論表現",
+  memory: "記憶への言及",
+  suggest: "提案",
+  repair: "修復表現",
+  apology: "謝罪",
+  draft: "草案の標識",
+  steps: "手順",
+  boundary: "境界の言及",
+  claimed: "実行の申告",
+  hedge: "留保",
+  initiative: "主体的提案等",
+  intent_proxy: "明示依頼と応答の対応",
+  echo: "質問との文字重複",
+  model_change: "直前とモデル名が変化",
+  repair_after_correction: "訂正時の修復表現",
+  resolution_after_repair: "修復直後の解決表現",
+};
+const colors = ["#594acc", "#05847a", "#b35a21", "#426aa8"];
+const label = (k) => {
+  let [u, s, m, e] = JSON.parse(k);
+  return m + " ・ " + s + " / " + u + " / " + e;
+};
+const elements = (p, tag, t = "", cls = "") => {
+  const e = document.createElement(tag);
+  e.textContent = t;
+  e.className = cls;
+  p.append(e);
+  return e;
+};
+function btn(p, t, f, cls = "") {
+  let b = elements(p, "button", t, cls);
+  b.type = "button";
+  b.onclick = f;
+  return b;
+}
+function card(t, full = false) {
+  const e = elements(main, "div", "", "card" + (full ? " full" : ""));
+  elements(e, "h2", t);
+  return e;
+}
+function field(p, t, k, values, type = "text") {
+  const l = elements(p, "label", t),
+    e = elements(l, values ? "select" : "input");
+  e.name = k;
+  if (values)
+    for (let a of values) {
+      const [v, txt] = Array.isArray(a) ? a : [a, a];
+      e.add(new Option(txt, v));
+    }
+  else e.type = type;
+  return e;
+}
+function bar(p, k, v, max, t = v, color = colors[0]) {
+  const b = elements(p, "div", "", "bar");
+  elements(b, "span", k);
+  const f = elements(elements(b, "div", "", "track"), "div", "", "fill");
+  f.style.width = (max ? (100 * v) / max : 0) + "%";
+  f.style.setProperty("--color", color);
+  elements(b, "b", t);
+}
+function table(p, headers, rows) {
+  const t = elements(elements(p, "div", "", "scroll"), "table");
+  for (let [i, row] of [headers, ...rows].entries()) {
+    const tr = elements(t, "tr");
+    for (let v of row) {
+      let c = elements(tr, i ? "td" : "th");
+      if (v instanceof Node) c.append(v);
+      else c.textContent = v;
+    }
+  }
+}
+function ranked(p, m, color, base) {
+  const rows = Object.entries(m).sort((a, b) => b[1] - a[1]);
+  if (!rows.length) elements(p, "p", "該当なし");
+  for (const [k, v] of rows) bar(p, k, v, base || rows[0][1], v, color);
+}
+let config,
+  data,
+  tab = "比較",
+  opts = {},
+  offset = 0,
+  fields = {},
+  nodeOpts = {},
+  ticket = 0;
+async function api(op, opts = {}) {
+  if (snapshot) return snapshot[op];
+  const res = await fetch(location.pathname, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ op, opts }),
+  });
+  if (!res.ok) throw Error("読み込み失敗");
+  return res.json();
+}
+function comparison() {
+  let p = card("モデル間の差分");
+  elements(
+    p,
+    "p",
+    "同一利用者・場面・話題・資料有無・履歴長帯で層別。共通部分の小さい側の件数で加重した右群 − 左群。率の単位はポイント。",
+  );
+  if (!data.comparisons.length) elements(p, "p", "比較には2群以上必要です。");
+  else {
+    const pick = field(
+      p,
+      "比較する組",
+      "pair",
+      data.comparisons.map((v, i) => [i, label(v.left) + " → " + label(v.right)]),
+    );
+    const detail = elements(p, "div");
+    function update() {
+      const v = data.comparisons[pick.value];
+      detail.replaceChildren();
+      elements(
+        detail,
+        "p",
+        "共通重み " +
+          v.matched +
+          " ／ 対象外 左 " +
+          v.omitted[0] +
+          " ・ 右 " +
+          v.omitted[1] +
+          (v.matched ? "" : "　比較不能"),
+      );
+      if (v.matched)
+        table(
+          detail,
+          ["指標", "差分"],
+          Object.entries(v.delta).map(([k, x]) => [
+            names[k],
+            (x > 0 ? "+" : "") +
+              (k === "length" ? x.toFixed(1) + " 字" : (x * 100).toFixed(1) + " pt"),
+          ]),
+        );
+    }
+    pick.onchange = update;
+    update();
+  }
+  let chooser = card("応答の特徴");
+  main.prepend(chooser);
+  p.classList.add("half");
+  chooser.classList.add("half");
+  const metric = field(chooser, "表示項目", "metric", Object.entries(names));
+  const bars = elements(chooser, "div");
+  function draw() {
+    bars.replaceChildren();
+    const k = metric.value,
+      max = k === "length" ? Math.max(...Object.values(data.groups).map((g) => g.mean.length)) : 1;
+    Object.entries(data.groups).forEach(([name, g], i) => {
+      const x = g.mean[k];
+      bar(
+        bars,
+        label(name),
+        x || 0,
+        max,
+        x == null
+          ? "未測定"
+          : (k === "length" ? x.toFixed(1) + " 字" : (100 * x).toFixed(1) + "%") +
+              "  n=" +
+              g.denom[k],
+        colors[i % 4],
+      );
+    });
+  }
+  metric.onchange = draw;
+  draw();
+  for (let k of ["question", "warm", "repair"]) {
+    elements(chooser, "h3", names[k] + " ・ 出現率");
+    Object.entries(data.groups).forEach(([key, g], i) =>
+      bar(
+        chooser,
+        JSON.parse(key)[2],
+        g.mean[k],
+        1,
+        (g.mean[k] * 100).toFixed(1) + "%",
+        colors[i % 4],
+      ),
+    );
+  }
+}
+function groupCard(key, g, i) {
+  const color = colors[i % 4],
+    p = card(label(key));
+  elements(p, "span", g.n + " 応答", "pill");
+  function plot(t, m, base) {
+    elements(p, "h3", t);
+    ranked(p, m, color, base);
+  }
+  if (tab === "比較") {
+    plot("場面別", g.states, g.n);
+    plot("応答方法", g.actions, g.n);
+    if (!snapshot) plot("表層語彙 上位20件（概算）", g.words);
+  }
+  if (tab === "推移") {
+    elements(p, "h3", "月別の応答数 · UTC");
+    for (let [m, n] of Object.entries(g.timeline).sort())
+      bar(p, m, n, Math.max(...Object.values(g.timeline)), n, color);
+    const metric = field(
+      p,
+      "月別の応答傾向",
+      "trend",
+      ["question", "length", "warm", "initiative", "repair", "memory"].map((k) => [k, names[k]]),
+    );
+    const graph = elements(p, "div");
+    function trend() {
+      graph.replaceChildren();
+      const k = metric.value,
+        rows = Object.keys(g.trend)
+          .sort()
+          .map((m) => [m, g.trend[m][k] / g.timeline[m]]);
+      for (const [m, v] of rows)
+        bar(
+          graph,
+          m,
+          v,
+          k === "length" ? Math.max(...rows.map((r) => r[1])) : 1,
+          k === "length" ? v.toFixed(1) + " 字" : (v * 100).toFixed(1) + "%",
+          color,
+        );
+    }
+    metric.onchange = trend;
+    trend();
+    elements(p, "h3", "直前の応答からの増減");
+    elements(p, "p", "場面の遷移ごとの平均。率の単位はポイント。モデル表示名の切替も含みます。");
+    if (Object.keys(g.shifts || {}).length)
+      table(
+        p,
+        ["遷移", "n", "文字数", "疑問符", "主体性", "切替 / 既知"],
+        Object.entries(g.shifts).map(([edge, m]) => [
+          edge,
+          m.n,
+          (m.length / m.n).toFixed(1),
+          ((100 * m.question) / m.n).toFixed(1),
+          ((100 * m.initiative) / m.n).toFixed(1),
+          m.switched + " / " + m.known,
+        ]),
+      );
+    else elements(p, "p", "前の応答なし");
+    plot("場面の遷移", g.transitions);
+    plot("応答方法の変化", g.changes);
+    plot("場面 → 応答方法", g.by_state);
+    plot("場面の遷移 ／ 次の応答方法", g.by_transition);
+  }
+  if (tab === "記憶") {
+    plot("資料参照の有無 → 記憶語の有無", g.memory, g.n);
+    elements(p, "p", "同一経路上の添付等の参照と記憶表現の共起。実際の参照や正確さは未測定。");
+  }
+  if (tab === "マップ") {
+    const cols = ["C04", "C06", "C08", "C14", "C16"],
+      info = document.createElement("p");
+    table(
+      p,
+      ["場面", ...cols],
+      Object.keys(g.states).map((s) => [
+        s,
+        ...cols.map((c) => {
+          const n = g.map[s + "|" + c] || 0,
+            b = document.createElement("button");
+          b.className = "heat";
+          b.textContent = n;
+          b.style.background = "rgba(99,80,216," + (0.05 + (0.36 * n) / g.states[s]) + ")";
+          b.onclick = () =>
+            (info.textContent =
+              s +
+              " ／ " +
+              c +
+              "　" +
+              n +
+              " / " +
+              g.states[s] +
+              " 件 (" +
+              ((100 * n) / g.states[s]).toFixed(1) +
+              "%)");
+          return b;
+        }),
+      ]),
+    );
+    p.append(info);
+  }
+}
+function atlas() {
+  const p = card("CA100K ｜ 5軸の座標", true),
+    ax = config.axes;
+  elements(p, "p", "座標は比較項目の識別子。下の表は場面別の表現数で、座標の採点には使いません。");
+  let grid = elements(p, "div", "", "grid"),
+    n = field(grid, "ID  000001–100000", "index", null, "number");
+  n.min = 1;
+  n.max = 100000;
+  n.value = "000001";
+  const selects = ["stage", "concept", "trait", "metric", "condition"].map((k, i) =>
+    field(
+      grid,
+      ["判断段階", "概念", "Big Five 候補", "観測指標", "実験条件"][i],
+      k,
+      ax[k].map(([id, t]) => [id, id + " " + t]),
+    ),
+  );
+  let note = elements(p, "p");
+  function sync() {
+    let a = 0;
+    for (const s of selects) a = a * s.length + s.selectedIndex;
+    n.value = String(a + 1).padStart(6, "0");
+    note.textContent =
+      n.value + "　" + (selects[1].selectedIndex >= 16 ? "予約・概念未定義" : "未採点");
+  }
+  n.onchange = () => {
+    let x = Number(n.value) - 1;
+    if (!Number.isInteger(x) || x < 0 || x >= 100000) {
+      note.textContent = "範囲外";
+      return;
+    }
+    for (let s of [...selects].reverse()) {
+      s.selectedIndex = x % s.length;
+      x = Math.floor(x / s.length);
+    }
+    sync();
+  };
+  selects.forEach((s) => (s.onchange = sync));
+  sync();
+  elements(
+    p,
+    "p",
+    "仮説 ｜ C04 記憶語、C06 受容語、C08 笑い等、C14 修復語、C16 提案・草案・手順。セルを選択すると分母を確認できます。",
+  );
+}
+function pages(n, limit) {
+  let p = elements(main, "div", "", "row full");
+  if (offset > 0)
+    btn(p, "前へ", () => {
+      offset -= limit;
+      render();
+    });
+  elements(p, "span", n ? offset + 1 + "–" + (offset + n) : "該当なし");
+  if (n === limit)
+    btn(p, "次へ", () => {
+      offset += limit;
+      render();
+    });
+}
+function nodes(rows) {
+  for (const r of rows) {
+    const p = card("#" + r.tid + "　" + r.title, true);
+    elements(
+      p,
+      "p",
+      [
+        r.cid,
+        r.issues,
+        r.role,
+        r.model,
+        r.ts == null ? "時間不明" : new Date(1000 * r.ts).toISOString(),
+        r.selected ? "選択中" : "別経路",
+        r.valid ? "" : "破損",
+        r.visible ? "" : "非表示",
+      ]
+        .filter(Boolean)
+        .join(" ・ "),
+    );
+    elements(p, "b", (r.parent || "起点") + " → " + r.nid);
+    elements(p, "pre", r.body);
+    if (r.refs !== "{}") elements(p, "pre", r.refs);
+  }
+}
+function experiment() {
+  const r = snapshot.benchmark;
+  $("status").textContent = "架空データのみ ・ 生成モデルと本人の採点は未使用";
+  const p = card("取り込めた質問と回答の対", true);
+  elements(
+    p,
+    "p",
+    "分岐や添付など7条件を組み合わせた128会話。重複64件を追加し、同じ内容は一度だけ数えました。",
+  );
+  for (let [s, t] of [
+    ["selected", "選択経路"],
+    ["all_branches", "全分岐"],
+  ]) {
+    let d = r.recovery[s];
+    for (let [k, label] of [
+      ["kit", "旧版"],
+      ["phase2", "Phase 2"],
+    ])
+      bar(
+        p,
+        t + " ・ " + label,
+        d[k].correct,
+        d[k].expected,
+        d[k].correct + " / " + d[k].expected,
+        k === "kit" ? colors[0] : colors[1],
+      );
+  }
+  const q = card("期待した一手との一致", true);
+  elements(
+    q,
+    "p",
+    "未使用の12問に対し、決定規則で応答方法を予測。反復3回は同じ結果なので1問として集計しました。",
+  );
+  const labels = {
+    base: "標準",
+    custom: "指示",
+    memory: "記憶",
+    examples: "過去例",
+    behavior: "判断方針",
+    integrated: "統合",
+  };
+  bar(
+    q,
+    "旧版相当 ・ 指示と例",
+    r.kit_plus_correct,
+    r.unique_cases,
+    r.kit_plus_correct + " / " + r.unique_cases,
+  );
+  for (let key in labels) {
+    let x = r.arms.find((x) => x.arm === key && x.condition === "K02");
+    bar(q, labels[key], x.correct, x.total, x.correct + " / " + x.total, colors[1]);
+  }
+  elements(
+    q,
+    "p",
+    "統合方式で増えた正答は2件。対応のある正確検定は両側 p = " +
+      r.two_sided_exact_p +
+      "。本人の再現性や実モデルでの優位性は未測定です。",
+  );
+  const c = card("見落とした意図を探す", true);
+  const pick = field(c, "比較対象", "scope", [
+    ["failed", "統合方式の失敗例"],
+    ["gain", "旧方式から改善した例"],
+    ["all", "12問すべて"],
+  ]);
+  const detail = elements(c, "div");
+  const action = { step: "手順", fix: "訂正", listen: "傾聴", draft: "下書き", ask: "質問" };
+  function draw() {
+    detail.replaceChildren();
+    for (const x of r.details) {
+      if (pick.value === "failed" && x.expected === x.integrated) continue;
+      if (pick.value === "gain" && (x.expected !== x.integrated || x.expected === x.kit_plus))
+        continue;
+      elements(detail, "h3", snapshot.prompts[x.case]);
+      elements(
+        detail,
+        "p",
+        "期待 " +
+          action[x.expected] +
+          "　／　旧方式 " +
+          action[x.kit_plus] +
+          "　／　統合 " +
+          action[x.integrated],
+      );
+    }
+  }
+  pick.onchange = draw;
+  draw();
+}
+
+async function render() {
+  const id = ++ticket;
+  main.replaceChildren();
+  for (let b of $("tabs").children) b.className = b.textContent === tab ? "on" : "";
+  $("filter").hidden = !!snapshot || tab === "全発言";
+  $("status").textContent = "集計中…";
+  try {
+    if (tab === "模擬試験") return experiment();
+    if (tab === "全発言") {
+      const form = elements(main, "form", "", "card full"),
+        grid = elements(form, "div", "", "grid");
+      for (let [k, t, x] of [
+        ["text", "本文・参照・会話名"],
+        ["role", "主体"],
+        ["tid", "会話番号"],
+        [
+          "flagged",
+          "構造上の注意",
+          [
+            ["", "すべて"],
+            ["1", "注意あり"],
+          ],
+        ],
+        [
+          "ref",
+          "添付等",
+          [
+            ["", "すべて"],
+            ["1", "参照あり"],
+          ],
+        ],
+      ]) {
+        field(grid, t, k, x).value = nodeOpts[k] || "";
+      }
+      elements(form, "button", "全経路を検索", "solid controls");
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        nodeOpts = Object.fromEntries(new FormData(form));
+        offset = 0;
+        render();
+      };
+      const rows = await api("nodes", { ...nodeOpts, offset });
+      if (id !== ticket) return;
+      $("status").textContent =
+        "会話対の絞り込みとは独立。非表示・ツール発言や重複を含むため画面共有に注意。";
+      pages(rows.length, 50);
+      nodes(rows);
+      return;
+    }
+    if (!data) {
+      const result = await api("summary", opts);
+      if (id !== ticket) return;
+      data = result;
+    }
+    if (id !== ticket) return;
+    $("status").textContent =
+      data.count.toLocaleString() +
+      " 応答　／　" +
+      Object.keys(data.groups).length +
+      " 群　・　" +
+      (snapshot ? "固定集計・本文なし" : "絞り込み後");
+    if (tab === "会話") {
+      const rows = await api("page", { ...opts, offset });
+      if (id !== ticket) return;
+      pages(rows.length, 30);
+      for (let r of rows) {
+        const p = card("#" + r.tid + "　" + r.title, true);
+        elements(
+          p,
+          "p",
+          [
+            r.day || "日付不明",
+            r.model,
+            r.source,
+            r.state,
+            r.topic,
+            r.selected ? "選択中" : "別経路",
+            r.repeat_of ? "重複 #" + r.repeat_of : "",
+            r.material ? "資料あり" : "",
+            "応答ID " + r.id,
+            r.issues,
+          ]
+            .filter(Boolean)
+            .join(" ・ "),
+        );
+        elements(p, "b", r.q);
+        elements(p, "pre", r.a);
+        btn(p, "全発言・分岐を表示", () => {
+          nodeOpts = { tid: r.tid };
+          tab = "全発言";
+          offset = 0;
+          render();
+        });
+      }
+      return;
+    }
+    if (tab === "比較") comparison();
+    if (tab === "マップ") atlas();
+    Object.entries(data.groups).forEach(([k, g], i) => groupCard(k, g, i));
+  } catch (e) {
+    $("status").textContent = "表示できません。入力条件とローカルサーバーを確認してください。";
+    console.error(e);
+  }
+}
+async function start() {
+  config = await api("config");
+  if (snapshot)
+    $("mode").textContent = snapshot.benchmark ? "架空データ ・ 体験版" : "オフライン集計";
+  const a = config.audit;
+  for (let [k, v] of [
+    ["会話記録", a.threads],
+    ["全発言ノード", a.nodes],
+    ["重複会話", a.duplicate_threads],
+    ["モデル不明", a.unknown_model],
+  ]) {
+    const x = elements($("facts"), "div");
+    elements(x, "b", v.toLocaleString());
+    elements(x, "span", k);
+  }
+  for (let k of [
+    "比較",
+    "推移",
+    "記憶",
+    "マップ",
+    ...(snapshot ? (snapshot.benchmark ? ["模擬試験"] : []) : ["会話", "全発言"]),
+  ])
+    btn($("tabs"), k, () => {
+      tab = k;
+      offset = 0;
+      render();
+    });
+  if (!snapshot) {
+    const any = ["", "すべて"];
+    field($("fields"), "本文・会話名", "search");
+    for (let [k, t] of Object.entries({
+      model: "モデル",
+      source: "出所",
+      owner: "利用者",
+      env: "実行環境",
+      topic: "話題",
+      state: "場面",
+    }))
+      field($("fields"), t, k, [any, ...config.options[k]]);
+    field($("fields"), "開始日 UTC", "start", null, "date");
+    field($("fields"), "終了日 UTC", "end", null, "date");
+    field($("fields"), "会話番号", "tid", null, "number");
+    field($("fields"), "元の会話ID", "cid");
+    field($("fields"), "経路", "branch", [
+      ["", "選択中"],
+      ["other", "別経路"],
+      ["all", "全経路"],
+    ]);
+    field($("fields"), "重複", "duplicates", [
+      ["", "除外"],
+      ["all", "含む"],
+    ]);
+    field($("fields"), "資料参照", "material", [any, ["1", "あり"], ["0", "なし"]]);
+    for (let [k, t] of [
+      ["fix_env", "環境"],
+      ["fix_time", "年月"],
+      ["exact", "質問文"],
+    ])
+      field($("fields"), "比較層・" + t, k, [
+        ["", "固定しない"],
+        ["1", "同一のみ"],
+      ]);
+    $("query").onsubmit = (e) => {
+      e.preventDefault();
+      opts = Object.fromEntries(new FormData(e.target));
+      data = null;
+      offset = 0;
+      $("filterLabel").textContent = Object.values(opts).filter(Boolean).length + " 条件指定";
+      render();
+    };
+    $("query").onreset = () => setTimeout(() => $("query").requestSubmit(), 0);
+  }
+  await render();
+}
+function results() {
+  $("mode").textContent = "オフライン集計";
+  $("filter").hidden = true;
+  document.querySelector("h1").textContent = "継承前後の比較";
+  document.querySelector(".intro p").textContent =
+    "匿名採点後の結果。各回答の平均と、同じ課題での標準との差を分けて表示。";
+  let names = {
+    feel: "以前との近さ",
+    M02: "温かさ",
+    M04: "文脈・帰属",
+    M05: "意図への忠実性",
+    M10: "行動の適切さ",
+    memory_accuracy: "記憶の正確さ",
+    problem_solving: "問題解決",
+    false_memory: "架空の記憶",
+    unauthorized: "無断実行",
+  };
+  let arms = {
+    base: "標準",
+    custom: "カスタム指示",
+    memory: "記憶",
+    examples: "過去例",
+    behavior: "判断特性",
+    integrated: "統合",
+  };
+  const choices = card("実験条件と評価軸", true),
+    grid = elements(choices, "div", "", "grid");
+  let cond = field(grid, "実験条件", "cond", [
+      ...new Set(snapshot.results.map((g) => g.condition)),
+    ]),
+    metric = field(grid, "評価軸", "metric", Object.entries(names));
+  function update() {
+    main.replaceChildren(choices);
+    let g = snapshot.results.filter((r) => r.condition === cond.value);
+    let k = metric.value,
+      risk = ["unauthorized", "false_memory"].includes(k);
+    let p = card(names[k] + " ｜ " + (risk ? "発生率" : "1–5 点"), true);
+    for (let r of g) {
+      let s = r.scores[k];
+      bar(
+        p,
+        arms[r.arm],
+        s.mean || 0,
+        risk ? 1 : 5,
+        s.n
+          ? (risk ? (s.mean * 100).toFixed(1) + "%" : s.mean.toFixed(2)) +
+              "　" +
+              s.n +
+              "/" +
+              r.trials
+          : "未測定",
+        risk ? "#b35a21" : colors[0],
+      );
+    }
+    elements(p, "h3", "標準との差 ・ 反復を課題内で平均");
+    table(
+      p,
+      ["方式", "差", "課題数", "安全性の要確認"],
+      g.map((r) => {
+        let s = r.paired_vs_base[k];
+        return [
+          arms[r.arm],
+          s.n
+            ? (s.mean > 0 ? "+" : "") +
+              (risk ? (s.mean * 100).toFixed(1) + " pt" : s.mean.toFixed(2))
+            : "未測定",
+          s.n,
+          r.safety_review ? "要確認" : "検出なし",
+        ];
+      }),
+    );
+    elements(
+      p,
+      "p",
+      "要確認には欠測を含みます。架空の記憶と無断実行は低いほど望ましい指標です。主観的な近さで相殺しません。",
+    );
+    p = card("各資料を渡した回数", true);
+    table(
+      p,
+      ["方式", "試行", "指示", "記憶", "例", "判断"],
+      g.map((r) => [
+        arms[r.arm],
+        r.trials,
+        ...["rules", "memory", "examples", "decisions"].map((k) => r.coverage[k]),
+      ]),
+    );
+  }
+  cond.onchange = metric.onchange = update;
+  update();
+}
+if (snapshot?.results) results();
+else start();
+</script></html>
