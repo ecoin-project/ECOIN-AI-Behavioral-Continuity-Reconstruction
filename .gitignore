@@ -60,3 +60,8 @@
 !/phase2/view.html
 !/phase2/view.js
 !/phase2/worksheet.html
+
+# Local legacy contract adapter; code and synthetic tests only
+!/phase2/CUBE_CONTINUITY.md
+!/phase2/cube_contract.py
+!/phase2/test_cube_contract.py

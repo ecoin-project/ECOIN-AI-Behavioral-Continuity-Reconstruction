@@ -30,3 +30,7 @@
 !/view.html
 !/view.js
 !/worksheet.html
+
+!/CUBE_CONTINUITY.md
+!/cube_contract.py
+!/test_cube_contract.py
